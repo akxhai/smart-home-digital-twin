@@ -1,0 +1,107 @@
+
+house:
+  name: "Smart Home Digital Twin"
+  type: "3BHK"
+  area_sqft: 1200
+  occupants: 4
+
+  rooms:
+    - name: "Living Room"
+      area_sqft: 250
+
+    - name: "Master Bedroom"
+      area_sqft: 180
+
+    - name: "Bedroom 2"
+      area_sqft: 150
+
+    - name: "Bedroom 3"
+      area_sqft: 140
+
+    - name: "Kitchen"
+      area_sqft: 120
+
+    - name: "Bathroom"
+      area_sqft: 60
+
+occupancy:
+  weekday:
+    - start: "00:00"
+      end: "06:00"
+      people: 4
+
+    - start: "06:00"
+      end: "09:00"
+      people: 4
+
+    - start: "09:00"
+      end: "18:00"
+      people: 0
+
+    - start: "18:00"
+      end: "23:00"
+      people: 4
+
+    - start: "23:00"
+      end: "24:00"
+      people: 4
+
+electricity:
+  tariff_per_kwh: 6.0
+  currency: "INR"
+
+simulation:
+  interval_minutes: 15
+  duration_days: 30
+  random_seed: 42
+
+environment:
+  location: "Kerala, India"
+  initial_indoor_temperature: 28.0
+  initial_outdoor_temperature: 30.0
+
+appliances:
+  - name: "Refrigerator"
+    room: "Kitchen"
+    rated_power_w: 180
+    type: "cycling"
+
+  - name: "Air Conditioner"
+    room: "Master Bedroom"
+    rated_power_w: 1500
+    type: "temperature_controlled"
+
+  - name: "Water Heater"
+    room: "Bathroom"
+    rated_power_w: 2000
+    type: "scheduled"
+
+  - name: "Living Room Lights"
+    room: "Living Room"
+    rated_power_w: 40
+    type: "occupancy_based"
+
+  - name: "Bedroom Lights"
+    room: "Master Bedroom"
+    rated_power_w: 30
+    type: "occupancy_based"
+
+  - name: "Kitchen Lights"
+    room: "Kitchen"
+    rated_power_w: 25
+    type: "occupancy_based"
+
+  - name: "Television"
+    room: "Living Room"
+    rated_power_w: 100
+    type: "scheduled"
+
+  - name: "Washing Machine"
+    room: "Kitchen"
+    rated_power_w: 500
+    type: "scheduled"
+
+  - name: "Ceiling Fans"
+    room: "Living Room"
+    rated_power_w: 75
+    type: "occupancy_based"

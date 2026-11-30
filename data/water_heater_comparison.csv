@@ -1,0 +1,3 @@
+Schedule,Water Heater Energy (kWh),Total Energy (kWh),Peak Demand (W),Average Indoor Temp (°C),Electricity Cost (Rs.)
+Original Schedule,155.0,762.215,4420,24.034238931215437,4573.29
+Shifted Schedule,156.5,763.285,3950,24.017602011175686,4579.71

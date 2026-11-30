@@ -1,0 +1,6 @@
+fastapi==0.165.0
+matplotlib==3.11.2
+paho-mqtt==2.1.0
+pandas==3.1.1
+PyYAML==6.0.4
+uvicorn==0.54.0

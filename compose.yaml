@@ -1,0 +1,55 @@
+services:
+  backend:
+    image: smart-home-digital-twin-backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data:ro
+      - sensor-data:/app/sensor-data
+    environment:
+      DIGITAL_TWIN_SENSOR_DATABASE_PATH: /app/sensor-data/sensor_readings.db
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"
+      interval: 15s
+      timeout: 3s
+      retries: 5
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+
+  mqtt-ingest:
+    image: smart-home-digital-twin-backend
+    profiles:
+      - iot
+    command: ["python", "-m", "backend.mqtt_ingest"]
+    environment:
+      DIGITAL_TWIN_SENSOR_DATABASE_PATH: /app/sensor-data/sensor_readings.db
+      DIGITAL_TWIN_MQTT_HOST: ${DIGITAL_TWIN_MQTT_HOST:-}
+      DIGITAL_TWIN_MQTT_PORT: ${DIGITAL_TWIN_MQTT_PORT:-1883}
+      DIGITAL_TWIN_MQTT_TOPIC: ${DIGITAL_TWIN_MQTT_TOPIC:-smart-home/+/readings}
+      DIGITAL_TWIN_MQTT_USERNAME: ${DIGITAL_TWIN_MQTT_USERNAME:-}
+      DIGITAL_TWIN_MQTT_PASSWORD: ${DIGITAL_TWIN_MQTT_PASSWORD:-}
+      DIGITAL_TWIN_MQTT_TLS: ${DIGITAL_TWIN_MQTT_TLS:-false}
+      DIGITAL_TWIN_MQTT_CLIENT_ID: ${DIGITAL_TWIN_MQTT_CLIENT_ID:-}
+    volumes:
+      - sensor-data:/app/sensor-data
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  sensor-data:
