@@ -1,107 +1,323 @@
 # Smart Home Digital Twin
 
-A simulated smart-home monitoring dashboard with a FastAPI API, SQLite baseline
-readings, analytics, anomaly alerts, and scenario experiments. Simulated scenario
-results are kept separate from the baseline database and CSV exports.
+A simulation-based **Smart Home Digital Twin** built with Python, FastAPI, React, and TypeScript. The project creates a virtual representation of a household to simulate appliance energy consumption, indoor temperature, electricity usage, and operating costs.
 
-## Run locally
+It combines simulation, data analytics, anomaly detection, and interactive scenario experimentation to help understand household energy behaviour and evaluate potential improvements before applying them in a real home.
 
-From the project root, install the Python dependencies and start the API:
+> **Project status:** Core simulation, analytics, anomaly detection, scenario experimentation, REST API, and React dashboard are implemented. The current system uses simulated household data; integration with physical IoT devices is a future extension.
 
-```powershell
-python -m pip install -r requirements-dev.txt
-python -m uvicorn backend.main:app --reload
+## Overview
+
+The Smart Home Digital Twin models household behaviour using configurable appliances, occupancy patterns, and thermal characteristics.
+
+It generates simulated readings, stores household data in SQLite, analyses energy consumption, and presents the results through an interactive dashboard.
+
+The system also supports *what-if* experiments, allowing users to compare alternative appliance schedules and operating conditions against a baseline simulation.
+
+## Key Features
+
+### 1. Household Simulation
+- Configurable household and appliance settings using YAML.
+- Appliance power-consumption simulation.
+- Indoor temperature modelling using a thermal model.
+- Generation of simulated power and temperature readings.
+- CSV-based simulation outputs.
+
+### 2. Energy Analytics
+- Total household energy consumption.
+- Appliance-wise energy breakdown.
+- Hourly and daily consumption analysis.
+- Peak demand and usage analysis.
+- Electricity cost estimation and consumption comparisons.
+
+### 3. Anomaly Detection
+- Daily energy anomaly detection.
+- Appliance-level abnormal usage identification.
+- Unusual hourly consumption detection.
+- Statistical alerts to highlight potentially abnormal household behaviour.
+
+*Anomaly alerts indicate unusual patterns and do not necessarily represent confirmed appliance faults.*
+
+### 4. Interactive Dashboard
+- Household energy overview.
+- Appliance consumption charts.
+- Indoor temperature visualisation.
+- Energy analytics and anomaly summaries.
+- Scenario experimentation and comparison.
+- CSV export for scenario results.
+
+### 5. What-if Scenario Experiments
+
+Evaluate changes to household operating conditions without modifying the original baseline data.
+
+Examples include:
+- Changing the air-conditioner temperature setpoint.
+- Modifying water-heater operating schedules.
+- Comparing appliance energy consumption under different conditions.
+
+### 6. IoT Integration Foundation
+
+The project includes an optional MQTT ingestion component and separate sensor-data storage.
+
+This provides a foundation for future integration with real smart meters, sensors, and IoT devices. Physical hardware and live sensor connectivity are not currently part of the verified implementation.
+
+## System Architecture
+
+```text
+             HOUSE CONFIGURATION
+                  house.yaml
+                      |
+                      v
+             PYTHON SIMULATOR
+          +----------------------+
+          | Appliance Simulation |
+          | Thermal Model        |
+          +----------------------+
+                      |
+                      v
+             SIMULATED READINGS
+               CSV FILES
+                      |
+                      v
+               SQLITE DATABASE
+                      |
+                      v
+             ANALYTICS ENGINE
+          +----------------------+
+          | Energy Analytics     |
+          | Anomaly Detection    |
+          | Scenario Experiments |
+          +----------------------+
+                      |
+                      v
+                FASTAPI BACKEND
+                      |
+                REST API
+                      |
+                      v
+              REACT DASHBOARD
+          +----------------------+
+          | Charts and KPIs      |
+          | Appliance Overview   |
+          | Scenario Comparison  |
+          +----------------------+
+
+      Optional future data path:
+      IoT Sensors → MQTT → Data Collector
 ```
 
-In another terminal:
+## Technology Stack
 
-```powershell
-Set-Location frontend
-npm ci
-npm run dev
+| Component | Technologies |
+|---|---|
+| Programming Language | Python |
+| Backend | FastAPI, Uvicorn |
+| Frontend | React, TypeScript, Vite |
+| Database | SQLite |
+| Data Processing | Pandas |
+| Data Visualisation | Recharts, Plotly |
+| Simulation | Python-based appliance and thermal models |
+| Anomaly Detection | Statistical analysis |
+| IoT Foundation | MQTT |
+| Testing | Pytest, Vitest |
+| Containerisation | Docker, Docker Compose |
+
+## Project Structure
+
+```text
+PRJCT-DigitalTwin/
+│
+├── analytics/
+│   ├── anomaly.py
+│   ├── appliance.py
+│   ├── daily_analysis.py
+│   ├── daily_energy.py
+│   ├── daily_peak.py
+│   ├── peak_breakdown.py
+│   ├── peak_demand.py
+│   └── usage.py
+│
+├── backend/
+│   ├── main.py
+│   ├── mqtt_ingest.py
+│   ├── sensor_store.py
+│   └── Dockerfile
+│
+├── config/
+│   ├── house.yaml
+│   └── settings.py
+│
+├── database/
+│   ├── db.py
+│   ├── import_data.py
+│   └── check_db.py
+│
+├── data/
+│   ├── digital_twin.db
+│   ├── simulated_power.csv
+│   ├── simulated_temperature.csv
+│   └── generated charts and experiment results
+│
+├── deployment/
+│   └── nginx.conf
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.tsx
+│   │   ├── api.ts
+│   │   └── components and tests
+│   └── package.json
+│
+├── scenarios/
+│   ├── ac_setpoint_exp.py
+│   ├── anomaly_test.py
+│   ├── plot_ac_exp.py
+│   └── water_heater.py
+│
+├── simulator/
+│   ├── appliance.py
+│   ├── simulation.py
+│   └── thermal_model.py
+│
+├── tests/
+├── compose.yaml
+├── requirements.txt
+├── requirements-dev.txt
+├── README.md
+└── .env.example
 ```
 
-Open the Vite URL shown in the terminal. The Vite development proxy forwards
-`/api` and `/health` to the local FastAPI server.
+## Getting Started
 
-## Tests and checks
+### Prerequisites
+
+- Python 3.11 or later
+- Node.js and npm
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/akxhai/smart-home-digital-twin.git
+cd smart-home-digital-twin
+```
+
+### 2. Set up the Python environment
+
+```bash
+python -m venv venv
+```
+
+Activate the environment on Windows:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Start the backend
 
 From the project root:
 
-```powershell
-python -m unittest discover -s tests -v
+```bash
+uvicorn backend.main:app --reload
 ```
 
-From `frontend/`:
+The backend will be available at:
 
-```powershell
+- API: http://127.0.0.1:8000
+- Interactive API documentation: http://127.0.0.1:8000/docs
+
+### 4. Start the frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local development URL displayed by Vite in your terminal.
+
+### 5. Environment configuration
+
+An `.env.example` file is provided for optional MQTT configuration.
+
+Copy it to `.env` if you need to configure the MQTT integration. Do not commit actual credentials or secrets.
+
+## Testing
+
+The project includes backend and frontend tests.
+
+Backend:
+
+```bash
+pytest
+```
+
+Frontend:
+
+```bash
+cd frontend
 npm test
-npm run lint
-npm run build
 ```
 
-The backend tests call the API through HTTP and run the actual scenario
-simulations. They snapshot a temporary SQLite baseline and sentinel CSV files,
-then verify byte-for-byte that scenario requests did not change those files.
-The test database and CSVs are temporary; the project's baseline files are not
-used by this preservation test.
+The frontend also supports linting and production builds through its npm scripts.
 
-## Run with Docker Compose
+## Docker
 
-With Docker Desktop running, execute from the project root:
+Docker-related configuration is included through `compose.yaml`, backend and frontend Dockerfiles, and the deployment configuration.
 
-```powershell
-docker compose up --build
-```
+Docker deployment has not yet been verified, so local development remains the recommended way to run the project.
 
-Open `http://localhost:8080`. The frontend container serves the built dashboard
-and proxies API requests to the backend container. The API is also available at
-`http://localhost:8000`.
+## Data and Simulation Boundaries
 
-The baseline `data/` directory is mounted read-only in the backend container.
-This keeps dashboard and scenario operations from modifying the source database.
-Sensor data uses a separate named volume.
+The current implementation is simulation-first.
 
-## Optional MQTT sensor integration
+- Household readings are generated by the Python simulator.
+- Baseline simulation data is stored separately from scenario experiment results.
+- Scenario experiments do not overwrite the original baseline dataset.
+- SQLite stores the simulated household readings.
+- Optional MQTT ingestion uses separate sensor-data storage.
 
-The MQTT collector is disabled unless the `iot` Compose profile is selected.
-Copy `.env.example` to `.env`, then set the broker host, port, topic filter, and
-credentials. Keep `.env` private, use a broker account restricted to the
-readings topic, and enable TLS for a remote broker.
+This separation makes it possible to introduce real sensor data later without confusing it with simulated baseline readings.
 
-```powershell
-Copy-Item .env.example .env
-# Edit .env with your MQTT broker settings, then:
-docker compose --profile iot up --build
-```
+## Future Improvements
 
-By default the collector subscribes to `smart-home/+/readings`. Each message
-must be a JSON object with a device ID, entity name, metric, numeric value, unit,
-and an ISO-8601 timestamp that includes a timezone:
+- Integration with physical IoT sensors and smart meters.
+- Real-time MQTT data visualisation.
+- Electricity bill import and model calibration.
+- Improved anomaly detection and predictive energy analytics.
+- Solar generation and battery-storage simulation.
+- Verified containerised deployment.
+- Extended household optimisation experiments.
 
-```json
-{
-  "device_id": "plug-01",
-  "entity": "Air Conditioner",
-  "metric": "power_w",
-  "value": 1532.5,
-  "unit": "W",
-  "timestamp": "2026-03-16T08:30:00+05:30"
-}
-```
+## Screenshots
 
-The dashboard reads these actual measurements from `/api/sensors/readings` and
-labels them separately from simulated results. The collector stores them in a
-separate `sensor_readings` SQLite database, deduplicates repeated device/metric/
-timestamp records, and does not write to the baseline database. No appliance
-control commands are supported.
+Add dashboard screenshots here as the project evolves.
 
-## Configuration and data boundaries
+Suggested screenshots:
 
-- `DIGITAL_TWIN_DATABASE_PATH` selects the SQLite baseline database.
-- `DIGITAL_TWIN_SENSOR_DATABASE_PATH` selects the separate sensor readings DB.
-- `DIGITAL_TWIN_CONFIG_PATH` selects the house YAML configuration.
-- `DIGITAL_TWIN_CORS_ORIGINS` is a comma-separated allowlist of browser origins.
-- MQTT settings use the `DIGITAL_TWIN_MQTT_*` variables in `.env.example`.
-- Existing KPI charts remain based on simulated/baseline data; sensor readings
-  have their own labeled dashboard section and are not mixed into those metrics.
+1. Household energy overview.
+2. Appliance-wise energy consumption.
+3. Indoor temperature analysis.
+4. Anomaly detection results.
+5. Scenario comparison dashboard.
+
+## Author
+
+**Akshai Thankachan**
+
+B-Tech Computer Science & Engineering
+
+GitHub: https://github.com/akxhai
+
+---
+
+*Smart Home Digital Twin — Simulate, analyse, and experiment with household energy behaviour.*
