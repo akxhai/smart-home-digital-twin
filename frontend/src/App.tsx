@@ -635,8 +635,11 @@ function App() {
 
       {/* Sidebar */}
       <aside className="sidebar">
-        <h2>Smart Home</h2>
-        <p className="subtitle">Digital Twin</p>
+        <h2>
+          <img src="/logo.svg" alt="EnerDome Logo" className="logo" />
+          EnerDome
+        </h2>
+        <p className="subtitle">Digital Home</p>
 
         <nav aria-label="Dashboard sections">
           <a
@@ -644,7 +647,7 @@ function App() {
             className={activeSection === 'dashboard' ? 'active' : ''}
             onClick={() => setActiveSection('dashboard')}
           >
-            Dashboard
+            EnerDome
           </a>
           <a
             href="#energy-analytics"
@@ -696,7 +699,7 @@ function App() {
 
         <header className="topbar">
           <div>
-            <h1>Dashboard</h1>
+            <h1>EnerDome</h1>
             <p>Smart Home Energy Monitoring System</p>
           </div>
 

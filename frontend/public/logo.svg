@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    
+    <filter id="hex-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1F2937" flood-opacity="0.12" />
+    </filter>
+
+    
+    <linearGradient id="hex-bg" x1="120" y1="60" x2="392" y2="452" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8F9FA" />
+      <stop offset="55%" stop-color="#ECEFF2" />
+      <stop offset="100%" stop-color="#DCE1E7" />
+    </linearGradient>
+
+    
+    <linearGradient id="house-solid" x1="130" y1="148" x2="256" y2="358" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#525B66" />
+      <stop offset="100%" stop-color="#2D333B" />
+    </linearGradient>
+
+    
+    <linearGradient id="wire-stroke" x1="256" y1="148" x2="382" y2="358" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#525B66" />
+      <stop offset="100%" stop-color="#6B7280" />
+    </linearGradient>
+  </defs>
+
+  
+  <g id="hexagon-badge" filter="url(#hex-shadow)">
+    <path d="M 231.8 54
+         Q 256 40 280.2 54
+         L 418.8 134
+         Q 443 148 443 176
+         L 443 336
+         Q 443 364 418.8 378
+         L 280.2 458
+         Q 256 472 231.8 458
+         L 93.2 378
+         Q 69 364 69 336
+         L 69 176
+         Q 69 148 93.2 134 Z" fill="url(#hex-bg)" stroke="#CBD2D9" stroke-width="3" />
+  </g>
+
+  
+  <g id="house-left" fill="url(#house-solid)">
+    
+    <polygon points="256,148 130,260 146,276 256,178" />
+    
+    <polygon points="256,190 162,274 162,358 232,358 232,286 256,286" />
+  </g>
+
+  
+  <g id="house-right-wireframe">
+    
+    <g stroke="url(#wire-stroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      
+      <path d="M 256 148 L 382 260 L 366 276 L 256 178 Z" />
+      <line x1="256" y1="148" x2="306" y2="222" />
+      <line x1="256" y1="178" x2="306" y2="192" />
+      <line x1="306" y1="192" x2="306" y2="222" />
+      <line x1="306" y1="222" x2="344" y2="226" />
+      <line x1="344" y1="226" x2="366" y2="276" />
+
+      
+      <path d="M 310 196 L 310 166 L 344 166 L 344 226" />
+      <line x1="310" y1="166" x2="344" y2="226" />
+      <line x1="344" y1="166" x2="310" y2="196" />
+
+      
+      <path d="M 256 190 L 350 274 L 350 358 L 256 358 L 256 190" />
+
+      
+      <path d="M 256 286 L 280 286 L 280 358" />
+
+      
+      <line x1="256" y1="190" x2="296" y2="232" />
+      <line x1="256" y1="238" x2="296" y2="232" />
+      <line x1="296" y1="232" x2="350" y2="274" />
+      <line x1="296" y1="232" x2="314" y2="266" />
+      <line x1="256" y1="238" x2="314" y2="266" />
+      <line x1="256" y1="238" x2="280" y2="286" />
+      <line x1="314" y1="266" x2="350" y2="274" />
+      <line x1="314" y1="266" x2="280" y2="286" />
+      <line x1="314" y1="266" x2="318" y2="314" />
+      <line x1="350" y1="274" x2="318" y2="314" />
+      <line x1="280" y1="286" x2="318" y2="314" />
+      <line x1="256" y1="286" x2="280" y2="318" />
+      <line x1="256" y1="358" x2="280" y2="318" />
+      <line x1="280" y1="318" x2="318" y2="314" />
+      <line x1="280" y1="318" x2="318" y2="338" />
+      <line x1="280" y1="358" x2="318" y2="338" />
+      <line x1="318" y1="314" x2="350" y2="316" />
+      <line x1="318" y1="314" x2="318" y2="338" />
+      <line x1="350" y1="316" x2="318" y2="338" />
+      <line x1="318" y1="338" x2="350" y2="358" />
+    </g>
+
+    
+    <g fill="#2D333B">
+      
+      <circle cx="310" cy="166" r="3.6" />
+      <circle cx="344" cy="166" r="3.6" />
+      <circle cx="306" cy="192" r="3.4" />
+      <circle cx="306" cy="222" r="3.4" />
+      <circle cx="344" cy="226" r="3.6" />
+      <circle cx="382" cy="260" r="3.8" />
+      <circle cx="366" cy="276" r="3.6" />
+
+      
+      <circle cx="296" cy="232" r="3.6" />
+      <circle cx="314" cy="266" r="3.6" />
+      <circle cx="350" cy="274" r="3.8" />
+      <circle cx="280" cy="286" r="3.4" />
+      <circle cx="280" cy="318" r="3.4" />
+      <circle cx="318" cy="314" r="3.8" />
+      <circle cx="350" cy="316" r="3.6" />
+      <circle cx="318" cy="338" r="3.4" />
+      <circle cx="280" cy="358" r="3.4" />
+      <circle cx="350" cy="358" r="3.8" />
+    </g>
+  </g>
+</svg>
