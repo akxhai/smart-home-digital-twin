@@ -6,6 +6,13 @@ It combines simulation, data analytics, anomaly detection, and interactive scena
 
 > **Project status:** Core simulation, analytics, anomaly detection, scenario experimentation, REST API, and React dashboard are implemented. The current system uses simulated household data; integration with physical IoT devices is a future extension.
 
+## 🚀 Live Demo
+
+- **Live Dashboard:** https://enerdome-dashboard.onrender.com
+- **Backend API:** https://enerdome-backend-m3y5.onrender.com
+- **API Documentation:** https://enerdome-backend-m3y5.onrender.com/docs
+- **Backend Health:** https://enerdome-backend-m3y5.onrender.com/health
+
 ## Overview
 
 The Smart Home Digital Twin models household behaviour using configurable appliances, occupancy patterns, and thermal characteristics.
@@ -298,17 +305,6 @@ This separation makes it possible to introduce real sensor data later without co
 - Verified containerised deployment.
 - Extended household optimisation experiments.
 
-## Screenshots
-
-Add dashboard screenshots here as the project evolves.
-
-Suggested screenshots:
-
-1. Household energy overview.
-2. Appliance-wise energy consumption.
-3. Indoor temperature analysis.
-4. Anomaly detection results.
-5. Scenario comparison dashboard.
 
 ## Author
 
